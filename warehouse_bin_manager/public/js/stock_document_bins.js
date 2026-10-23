@@ -8,6 +8,10 @@
  * Sales Invoice
  * Purchase Invoice
  *
+ * Warehouse -> Physical Location -> Rack -> Shelf -> Bin
+ *
+ * Does not override ERPNext stock or accounting logic.
+ */
 
 (function () {
     "use strict";
