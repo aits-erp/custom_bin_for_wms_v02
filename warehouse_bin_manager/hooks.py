@@ -10,44 +10,58 @@ app_license = "mit"
 
 # required_apps = []
 
-doctype_js = {
-    "Stock Entry": "public/js/stock_entry_bin.js",
-
-    "Purchase Receipt": "public/js/stock_document_bins.js",
-
-    "Delivery Note": "public/js/stock_document_bins.js",
-
-    "Sales Invoice": "public/js/stock_document_bins.js",
-
-    "Purchase Invoice": "public/js/stock_document_bins.js",
-
-    "Stock Reconciliation": "public/js/stock_reconciliation_bins.js"
-
-}
-
-doc_events = {
-    "Stock Entry": {
-        "before_submit": (
-            "warehouse_bin_manager.stock_entry_integration."
-            "before_submit_stock_entry"
-        ),
-         "before_cancel": (
-            "warehouse_bin_manager.stock_entry_integration."
-            "before_cancel_stock_entry"
-        )
-    }
-}
 
 
-# ---------------------------------------------------------
-# Warehouse Bin Manager - Custom Field Fixtures
-# ---------------------------------------------------------
+# doctype_js = {
+#     "Stock Entry": "public/js/stock_entry_bin.js",
+
+#     "Purchase Receipt": "public/js/stock_document_bins.js",
+
+#     "Delivery Note": "public/js/stock_document_bins.js",
+
+#     "Sales Invoice": "public/js/stock_document_bins.js",
+
+#     "Purchase Invoice": "public/js/stock_document_bins.js",
+
+#     "Stock Reconciliation": "public/js/stock_reconciliation_bins.js"
+
+# }
+
+# doc_events = {
+#     "Stock Entry": {
+#         "before_submit": (
+#             "warehouse_bin_manager.stock_entry_integration."
+#             "before_submit_stock_entry"
+#         ),
+#          "before_cancel": (
+#             "warehouse_bin_manager.stock_entry_integration."
+#             "before_cancel_stock_entry"
+#         )
+#     }
+# }
+
+
+# # ---------------------------------------------------------
+# # Warehouse Bin Manager - Custom Field Fixtures
+# # ---------------------------------------------------------
 
 # fixtures = [
 #     {
 #         "dt": "Custom Field",
 #         "filters": [
-#             ["dt", "=", "Stock Entry Detail"],
+#             [
+#                 "dt",
+#                 "in",
+#                 [
+#                     "Stock Entry Detail",
+#                     "Purchase Receipt Item",
+#                     "Delivery Note Item",
+#                     "Sales Invoice Item",
+#                     "Purchase Invoice Item",
+#                     "Stock Reconciliation Item"
+
+#                 ]
+#             ],
 #             [
 #                 "fieldname",
 #                 "in",
@@ -66,9 +80,53 @@ doc_events = {
 #     }
 # ]
 
-# ---------------------------------------------------------
-# Warehouse Bin Manager - Custom Field Fixtures
-# ---------------------------------------------------------
+
+
+# =========================================================
+# Warehouse Bin Manager - Hooks
+# =========================================================
+
+# =========================================================
+# DOCTYPE JAVASCRIPT
+# =========================================================
+
+doctype_js = {
+    "Stock Entry": "public/js/stock_entry_bin.js",
+
+    "Purchase Receipt": "public/js/stock_document_bins.js",
+
+    "Delivery Note": "public/js/stock_document_bins.js",
+
+    "Sales Invoice": "public/js/stock_document_bins.js",
+
+    "Purchase Invoice": "public/js/stock_document_bins.js",
+
+    "Stock Reconciliation": "public/js/stock_reconciliation_bins.js"
+}
+
+
+# =========================================================
+# DOCUMENT EVENTS
+# =========================================================
+
+doc_events = {
+    "Stock Entry": {
+        "before_submit": (
+            "warehouse_bin_manager.stock_entry_integration."
+            "before_submit_stock_entry"
+        ),
+
+        "before_cancel": (
+            "warehouse_bin_manager.stock_entry_integration."
+            "before_cancel_stock_entry"
+        )
+    }
+}
+
+
+# =========================================================
+# CUSTOM FIELD FIXTURES
+# =========================================================
 
 fixtures = [
     {
@@ -78,19 +136,20 @@ fixtures = [
                 "dt",
                 "in",
                 [
+                    "Stock Entry",
                     "Stock Entry Detail",
                     "Purchase Receipt Item",
                     "Delivery Note Item",
                     "Sales Invoice Item",
                     "Purchase Invoice Item",
                     "Stock Reconciliation Item"
-
                 ]
             ],
             [
                 "fieldname",
                 "in",
                 [
+                    "custom_is_wms_entry",
                     "custom_physical_location",
                     "custom_rack",
                     "custom_shelf",
@@ -104,6 +163,7 @@ fixtures = [
         ]
     }
 ]
+
 
 
 # Each item in the list will be shown as an app in the apps page
